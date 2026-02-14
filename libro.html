@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti Mi Amor 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', cursive;
+}
+
+body{
+    background: linear-gradient(to bottom,#14001a,#330033);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    transition: background 1s ease;
+}
+
+/* PANTALLAS */
+
+.pantalla{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 1s ease;
+    position:absolute;
+    width:100%;
+}
+
+.pantalla.activa{
+    opacity:1;
+    transform:translateY(0);
+    position:relative;
+}
+
+/* BOTONES */
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* CONTADOR */
+
+#contador{
+    margin-top:20px;
+    font-size:18px;
+}
+
+.numero{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff4da6;
+    text-shadow:0 0 10px rgba(255,77,166,0.8);
+}
+
+/* HISTORIA */
+
+.historia-panel{
+    display:none;
+    margin-top:40px;
+    padding:40px 25px;
+    border-radius:25px;
+    backdrop-filter: blur(15px);
+    background:
+        radial-gradient(circle at top left, rgba(255,105,180,0.35), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(255,0,150,0.35), transparent 40%),
+        linear-gradient(135deg, rgba(30,0,50,0.9), rgba(80,0,120,0.85));
+    box-shadow: 0 0 40px rgba(255,105,180,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: fadeIn 1.5s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.texto-romantico{
+    margin-top:20px;
+    line-height:1.7;
+    animation:fadeIn 1s ease;
+}
+
+/* CANCIONES */
+
+.ride{ background:#b30000; color:white; }
+.tear{ background:#ff0000; color:white; }
+.smith{ background:#ffd000; color:black; }
+.level{
+    background:#ffea00;
+    color:black;
+    border:3px dashed gold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+    h1{ font-size:24px; }
+    button{ font-size:14px; padding:10px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIO -->
+<div class="pantalla activa" id="inicio">
+    <h1>Feliz 14 de Febrero 💖</h1>
+    <p>Gracias por existir, mi amor.</p>
+    <div id="contador"></div>
+    <button onclick="irAPrincipal()">Entrar 💌</button>
+</div>
+
+<!-- PANTALLA PRINCIPAL -->
+<div class="pantalla" id="principal">
+    <h1>Mi Lugar Favorito Es Contigo 💞</h1>
+
+    <button onclick="mostrarHistoria()">Nuestra Historia 💖</button>
+
+    <div class="historia-panel" id="panelHistoria">
+        <button onclick="historia1()">El día que te vi por primera vez</button>
+        <button onclick="historia2()">Ese sentimiento no cambió</button>
+        <button onclick="historia3()">A pesar de todo</button>
+        <button onclick="historia4()">Siempre voy a buscarte</button>
+        <button onclick="historia5()">Siempre pienso en ti</button>
+        <button onclick="cerrarHistoria()">Volver 💫</button>
+        <div id="textoHistoria" class="texto-romantico"></div>
+    </div>
+
+    <h2>Nuestras Canciones 🎵</h2>
+
+    <button class="ride" onclick="mostrarCancion('ride')">Ride</button>
+    <button class="tear" onclick="mostrarCancion('tear')">Tear In My Heart</button>
+    <button class="smith" onclick="mostrarCancion('smith')">Smithereens</button>
+    <button class="level" onclick="mostrarCancion('level')">Level Of Concern</button>
+
+    <div id="letra" class="texto-romantico"></div>
+
+    <button onclick="alertaFinal()">No lo presiones si no estás lista 💗</button>
+</div>
+
+<script>
+
+/* TRANSICIÓN */
+
+function irAPrincipal(){
+    document.getElementById("inicio").classList.remove("activa");
+    document.getElementById("principal").classList.add("activa");
+}
+
+/* CONTADOR */
+
+function actualizarContador(){
+    const inicio = new Date("2022-08-24T17:00:00");
+    const ahora = new Date();
+    const diferencia = ahora - inicio;
+
+    const segundosTotales = Math.floor(diferencia/1000);
+    const dias = Math.floor(segundosTotales/(60*60*24));
+    const horas = Math.floor((segundosTotales%(60*60*24))/(60*60));
+    const minutos = Math.floor((segundosTotales%(60*60))/60);
+    const segundos = segundosTotales%60;
+
+    document.getElementById("contador").innerHTML =
+    `💖 Llevamos juntos:<br><br>
+    <span class="numero">${dias}</span> días
+    <span class="numero">${horas}</span> horas
+    <span class="numero">${minutos}</span> minutos
+    <span class="numero">${segundos}</span> segundos`;
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+/* HISTORIA */
+
+function mostrarHistoria(){
+    document.getElementById("panelHistoria").style.display="block";
+}
+function cerrarHistoria(){
+    document.getElementById("panelHistoria").style.display="none";
+    document.getElementById("textoHistoria").innerHTML="";
+}
+
+function historia1(){
+document.getElementById("textoHistoria").innerHTML=
+`Cuando te vi por primera vez en la escuela,
+con tu cabello suelto moviéndose suavemente,
+tus ojitos brillando y tu sonrisa hermosa…
+sentí algo que nunca había sentido.
+El mundo se quedó en silencio,
+y entendí que mi corazón acababa de elegirte. 💕`;
+}
+
+function historia2(){
+document.getElementById("textoHistoria").innerHTML=
+`Ese sentimiento nunca cambió.
+Cada vez que te veo,
+mi corazón vuelve a latir con la misma intensidad
+como aquel primer día. ✨`;
+}
+
+function historia3(){
+document.getElementById("textoHistoria").innerHTML=
+`A pesar de los tropiezos,
+mi amor por ti nunca se movió.
+Te sigo amando más fuerte cada día. ❤️`;
+}
+
+function historia4(){
+document.getElementById("textoHistoria").innerHTML=
+`Desde aquel momento,
+siempre voy a buscarte.
+Porque donde estés tú,
+ahí está mi hogar. 🌍💫`;
+}
+
+function historia5(){
+document.getElementById("textoHistoria").innerHTML=
+`No hay momento donde no piense en ti.
+Estás en mis sueños,
+en mis planes,
+en mi futuro. 💖`;
+}
+
+/* CANCIONES */
+
+function mostrarCancion(cancion){
+    const letra = document.getElementById("letra");
+
+    if(cancion==="ride"){
+        letra.innerHTML=`"I'd die for you" — Moriría por ti 💖`;
+    }
+    if(cancion==="tear"){
+        letra.innerHTML=`"She's the tear in my heart" — Ella es la lágrima en mi corazón ❤️`;
+    }
+    if(cancion==="smith"){
+        letra.innerHTML=`"For you, I'd go step to a dude much bigger than me" 💛`;
+    }
+    if(cancion==="level"){
+        letra.innerHTML=`"Panic on the brain" — Pero contigo todo está bien 💛`;
+    }
+}
+
+/* BOTÓN FINAL */
+
+function alertaFinal(){
+    alert("Gracias por estar conmigo desde el 24 de agosto de 2022 a las 5 PM 💖\nEres lo mejor que me ha pasado.");
+}
+
+</script>
+</body>
+</html>
